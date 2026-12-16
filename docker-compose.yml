@@ -1,0 +1,17 @@
+services:
+  mavis:
+    build: .
+    image: mavis:latest
+    container_name: mavis
+    restart: unless-stopped
+    ports:
+      - "8700:8700"
+    volumes:
+      - mavis-data:/data
+    extra_hosts:
+      # lets the setup reach a model server on the Docker host (e.g. Ollama)
+      - "host.docker.internal:host-gateway"
+    # Optional: keep the assistant from starving other programs on this machine.
+    # cpus: "6"
+volumes:
+  mavis-data:

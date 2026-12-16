@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mavis: log in</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27none%27 stroke=%27%233b5bdb%27 stroke-width=%272%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%273%27 fill=%27%233b5bdb%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="narrow">
+  <div class="card">
+    <h1><span class="logo">◉</span> Mavis</h1>
+    <form id="f">
+      <label>Admin password <input type="password" id="pw" autocomplete="current-password" autofocus></label>
+      <button class="primary">Log in</button>
+      <p id="err" class="bad"></p>
+    </form>
+  </div>
+</main>
+<script>
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/login', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({password: document.getElementById('pw').value})});
+  if (r.ok) location.href = '/';
+  else document.getElementById('err').textContent = (await r.json()).detail || 'Login failed';
+};
+</script>
+</body>
+</html>
