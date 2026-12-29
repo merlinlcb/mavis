@@ -1,6 +1,6 @@
 fastapi==0.118.*
 uvicorn==0.37.*
-python-multipart==0.0.20
+python-multipart==0.0.30
 aiohttp==3.12.*
 numpy<3
 wyoming==1.7.*
